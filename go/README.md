@@ -45,7 +45,7 @@ RunAPI-generated file URLs are temporary. Download and store generated images, v
 
 ## Language notes
 
-Use the public Go module with `github.com/runapi-ai/core-sdk/go` options when building media services, CLIs, or workers. The available resources are `TextToVideo`, `ImageToVideo`, `TextToImage`, `EditImage`, `Extensions`, and `Upscales`; use `ModelTextToVideo15Fast` or `ModelImageToVideo15Fast` for Fast, and the corresponding `15Preview` constants for preview. Keep `RUNAPI_API_KEY` in the environment or your secret manager; never commit API keys or callback secrets.
+Use the public Go module with `github.com/runapi-ai/core-sdk/go` options when building media services, CLIs, or workers. The available resources are `TextToVideo`, `ImageToVideo`, `TextToImage`, `SegmentMap`, `EditImage`, `Extensions`, and `Upscales`; use `ModelTextToVideo15Fast` or `ModelImageToVideo15Fast` for Fast, and the corresponding `15Preview` constants for preview. Keep `RUNAPI_API_KEY` in the environment or your secret manager; never commit API keys or callback secrets.
 
 ## Links
 

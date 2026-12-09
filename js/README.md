@@ -41,7 +41,7 @@ RunAPI-generated file URLs are temporary. Download and store generated images, v
 
 ## Language notes
 
-Use the TypeScript types in `src/types.ts` and the resource classes under `src/resources` when building media applications. The available resources are `textToVideo`, `imageToVideo`, `textToImage`, `editImage`, `extensions`, and `upscales`; `grok-imagine-video-1.5-fast` works with both video resources. Keep `RUNAPI_API_KEY` in the environment or your secret manager; never commit API keys or callback secrets.
+Use the TypeScript types in `src/types.ts` and the resource classes under `src/resources` when building media applications. The available resources are `textToVideo`, `imageToVideo`, `textToImage`, `segmentMap`, `editImage`, `extensions`, and `upscales`; `grok-imagine-video-1.5-fast` works with both video resources. Keep `RUNAPI_API_KEY` in the environment or your secret manager; never commit API keys or callback secrets.
 
 ## Links
 

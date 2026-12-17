@@ -12,7 +12,6 @@ public final class EditImageParams {
   private final String aspectRatio;
   private final String callbackUrl;
   private final String prompt;
-  private final Boolean enableSafetyChecker;
 
   private EditImageParams(Builder builder) {
     this.model = builder.model;
@@ -21,7 +20,6 @@ public final class EditImageParams {
     this.aspectRatio = builder.aspectRatio;
     this.callbackUrl = builder.callbackUrl;
     this.prompt = builder.prompt;
-    this.enableSafetyChecker = builder.enableSafetyChecker;
   }
 
   /** Creates a new EditImageParams builder. */
@@ -43,7 +41,6 @@ public final class EditImageParams {
     raw.put("aspect_ratio", GrokimagineParamUtils.wireValue(aspectRatio));
     raw.put("callback_url", GrokimagineParamUtils.wireValue(callbackUrl));
     raw.put("prompt", GrokimagineParamUtils.wireValue(prompt));
-    raw.put("enable_safety_checker", GrokimagineParamUtils.wireValue(enableSafetyChecker));
     return GrokimagineParamUtils.compact(raw);
   }
 
@@ -57,7 +54,6 @@ public final class EditImageParams {
     private String aspectRatio;
     private String callbackUrl;
     private String prompt;
-    private Boolean enableSafetyChecker;
 
     private Builder() {}
 
@@ -101,12 +97,6 @@ public final class EditImageParams {
     /** Sets the text prompt. */
     public Builder prompt(String value) {
       this.prompt = value;
-      return this;
-    }
-
-    /** Sets the content safety checker toggle. */
-    public Builder enableSafetyChecker(boolean value) {
-      this.enableSafetyChecker = value;
       return this;
     }
 

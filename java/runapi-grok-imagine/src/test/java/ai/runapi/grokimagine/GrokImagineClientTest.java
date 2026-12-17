@@ -181,7 +181,6 @@ class GrokImagineClientTest {
     assertEquals("auto", body.get("aspect_ratio").asText());
     assertEquals(15, body.get("duration_seconds").asInt());
     assertEquals(false, body.has("motion_style"));
-    assertEquals(false, body.has("enable_safety_checker"));
   }
 
   @Test

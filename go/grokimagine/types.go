@@ -62,10 +62,10 @@ type Segment struct {
 
 // AsyncTaskResponse is the base response for async Grok-Imagine tasks.
 type AsyncTaskResponse struct {
-	Usage *core.TaskUsage `json:"usage,omitempty"`
-	ID     string `json:"id"`
-	Status string `json:"status"`
-	Error  string `json:"error,omitempty"`
+	Usage  *core.TaskUsage `json:"usage,omitempty"`
+	ID     string          `json:"id"`
+	Status string          `json:"status"`
+	Error  string          `json:"error,omitempty"`
 }
 
 func (r AsyncTaskResponse) GetID() string     { return r.ID }
@@ -96,12 +96,11 @@ type TextToVideoParams struct {
 	Prompt      string           `json:"prompt" help:"required; text description; up to 5000 characters for classic or 4096 for preview"`
 	CallbackURL string           `json:"callback_url,omitempty" help:"optional; URL that receives completion callback"`
 
-	ReferenceImageURLs  []string `json:"reference_image_urls,omitempty" help:"optional; reference image URLs; fast only"`
-	AspectRatio         string   `json:"aspect_ratio,omitempty" help:"optional; output aspect ratio; preview also accepts auto"`
-	MotionStyle         string   `json:"motion_style,omitempty" help:"optional; motion style preset; not supported by fast or preview"`
-	DurationSeconds     *int     `json:"duration_seconds,omitempty" help:"optional; duration in seconds (6-30 classic, 1-30 fast, or 1-15 preview)"`
-	OutputResolution    string   `json:"output_resolution,omitempty" help:"optional; 480p or 720p"`
-	EnableSafetyChecker *bool    `json:"enable_safety_checker,omitempty" help:"optional; content safety check toggle; not supported by fast or preview"`
+	ReferenceImageURLs []string `json:"reference_image_urls,omitempty" help:"optional; reference image URLs; fast only"`
+	AspectRatio        string   `json:"aspect_ratio,omitempty" help:"optional; output aspect ratio; preview also accepts auto"`
+	MotionStyle        string   `json:"motion_style,omitempty" help:"optional; motion style preset; not supported by fast or preview"`
+	DurationSeconds    *int     `json:"duration_seconds,omitempty" help:"optional; duration in seconds (6-30 classic, 1-30 fast, or 1-15 preview)"`
+	OutputResolution   string   `json:"output_resolution,omitempty" help:"optional; 480p or 720p"`
 }
 
 // ImageToVideoParams contains parameters for image-to-video generation.
@@ -115,12 +114,11 @@ type ImageToVideoParams struct {
 	SourceTaskID       string   `json:"source_task_id,omitempty" help:"optional; prior text-to-image task id (mutually exclusive with source_image_url); not supported by fast or preview"`
 	Index              *int     `json:"index,omitempty" help:"optional; 0-1, selects image when using source_task_id; not supported by fast or preview"`
 
-	Prompt              string `json:"prompt,omitempty" help:"optional; text description of desired motion"`
-	MotionStyle         string `json:"motion_style,omitempty" help:"optional; motion style preset; not supported by fast or preview"`
-	DurationSeconds     *int   `json:"duration_seconds,omitempty" help:"optional; duration in seconds (6-30 classic, 1-30 fast, or 1-15 preview)"`
-	OutputResolution    string `json:"output_resolution,omitempty" help:"optional; 480p or 720p"`
-	AspectRatio         string `json:"aspect_ratio,omitempty" help:"optional; output aspect ratio; preview also accepts auto"`
-	EnableSafetyChecker *bool  `json:"enable_safety_checker,omitempty" help:"optional; content safety check toggle; not supported by fast or preview"`
+	Prompt           string `json:"prompt,omitempty" help:"optional; text description of desired motion"`
+	MotionStyle      string `json:"motion_style,omitempty" help:"optional; motion style preset; not supported by fast or preview"`
+	DurationSeconds  *int   `json:"duration_seconds,omitempty" help:"optional; duration in seconds (6-30 classic, 1-30 fast, or 1-15 preview)"`
+	OutputResolution string `json:"output_resolution,omitempty" help:"optional; 480p or 720p"`
+	AspectRatio      string `json:"aspect_ratio,omitempty" help:"optional; output aspect ratio; preview also accepts auto"`
 }
 
 // TextToImageParams contains parameters for text-to-image generation.
@@ -129,9 +127,8 @@ type TextToImageParams struct {
 	Prompt      string           `json:"prompt" help:"required; up to 5000 characters"`
 	CallbackURL string           `json:"callback_url,omitempty" help:"optional; URL that receives completion callback"`
 
-	AspectRatio         string `json:"aspect_ratio,omitempty" help:"optional; output aspect ratio"`
-	EnableSafetyChecker *bool  `json:"enable_safety_checker,omitempty" help:"optional; content safety check toggle"`
-	EnablePro           *bool  `json:"enable_pro,omitempty" help:"optional; quality mode, slower but higher precision, default false"`
+	AspectRatio string `json:"aspect_ratio,omitempty" help:"optional; output aspect ratio"`
+	EnablePro   *bool  `json:"enable_pro,omitempty" help:"optional; quality mode, slower but higher precision, default false"`
 }
 
 // SegmentMapParams contains parameters for creating a segmentation map from a public image URL.
@@ -150,9 +147,8 @@ type EditImageParams struct {
 	SourceImageURLs []string       `json:"source_image_urls,omitempty" help:"required for Image 2.0; one to five source image URLs"`
 	CallbackURL     string         `json:"callback_url,omitempty" help:"optional; URL that receives completion callback"`
 
-	Prompt              string `json:"prompt,omitempty" help:"optional; edit instruction"`
-	AspectRatio         string `json:"aspect_ratio,omitempty" help:"required for Image 2.0; output aspect ratio"`
-	EnableSafetyChecker *bool  `json:"enable_safety_checker,omitempty" help:"optional; not accepted by Image 2.0"`
+	Prompt      string `json:"prompt,omitempty" help:"optional; edit instruction"`
+	AspectRatio string `json:"aspect_ratio,omitempty" help:"required for Image 2.0; output aspect ratio"`
 }
 
 // ExtendParams contains parameters for extending a prior grok-imagine video task.

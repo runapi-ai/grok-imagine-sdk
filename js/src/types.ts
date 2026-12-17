@@ -15,7 +15,7 @@ export type GrokImagineEditImageModel = 'grok-imagine-edit-image';
 export type GrokImagineAspectRatio = '2:3' | '3:2' | '1:1' | '16:9' | '9:16';
 export type GrokImagineFastAspectRatio = GrokImagineAspectRatio;
 export type GrokImaginePreviewAspectRatio = GrokImagineAspectRatio | 'auto';
-export type GrokImagineMotionStyle = 'fun' | 'normal' | 'spicy';
+export type GrokImagineMotionStyle = 'fun' | 'normal';
 export type GrokImagineResolution = '480p' | '720p';
 export type GrokImagineFastResolution = GrokImagineResolution;
 export type GrokImagineExtensionDurationSeconds = 6 | 10;
@@ -44,8 +44,6 @@ export interface GrokImagineTextToVideoClassicParams extends TextToVideoBase {
   motion_style?: GrokImagineMotionStyle;
   /** Duration in seconds (6-30). */
   duration_seconds?: number;
-  /** Content safety check toggle. */
-  enable_safety_checker?: boolean;
 }
 
 export interface GrokImagineTextToVideoPreviewParams extends TextToVideoBase {
@@ -57,7 +55,6 @@ export interface GrokImagineTextToVideoPreviewParams extends TextToVideoBase {
   /** Duration in seconds (1-15). Default: 8. */
   duration_seconds?: number;
   motion_style?: never;
-  enable_safety_checker?: never;
 }
 
 export interface GrokImagineTextToVideoFastParams extends TaskCommonParams {
@@ -73,7 +70,6 @@ export interface GrokImagineTextToVideoFastParams extends TaskCommonParams {
   /** Output resolution. Default: 480p. */
   output_resolution?: GrokImagineFastResolution;
   motion_style?: never;
-  enable_safety_checker?: never;
 }
 
 export type GrokImagineTextToVideoParams =
@@ -91,7 +87,6 @@ interface ImageToVideoClassicBase extends TaskCommonParams {
   duration_seconds?: number;
   output_resolution?: GrokImagineResolution;
   aspect_ratio?: GrokImagineAspectRatio;
-  enable_safety_checker?: boolean;
 }
 
 /** Image-to-video using an external image URL. */
@@ -127,7 +122,6 @@ export interface GrokImagineImageToVideoPreviewParams extends TaskCommonParams {
   source_task_id?: never;
   index?: never;
   motion_style?: never;
-  enable_safety_checker?: never;
 }
 
 export interface GrokImagineImageToVideoFastParams extends TaskCommonParams {
@@ -146,7 +140,6 @@ export interface GrokImagineImageToVideoFastParams extends TaskCommonParams {
   source_task_id?: never;
   index?: never;
   motion_style?: never;
-  enable_safety_checker?: never;
 }
 
 export type GrokImagineImageToVideoParams =
@@ -163,8 +156,6 @@ export interface GrokImagineTextToImageStandardParams extends TaskCommonParams {
   prompt: string;
   /** Width-to-height ratio of the generated image. Default: 1:1. */
   aspect_ratio?: GrokImagineAspectRatio;
-  /** Content safety check toggle. */
-  enable_safety_checker?: boolean;
   /** Enable quality mode (slower but higher precision). Default: false. */
   enable_pro?: boolean;
 }
@@ -175,7 +166,6 @@ export interface GrokImagineImage2TextToImageParams extends TaskCommonParams {
   prompt: string;
   /** Required width-to-height ratio of the generated image. */
   aspect_ratio: GrokImagineAspectRatio;
-  enable_safety_checker?: never;
   enable_pro?: never;
 }
 
@@ -211,7 +201,6 @@ export interface GrokImagineStandardEditImageParams extends TaskCommonParams {
   prompt?: string;
   /** Source image URL. */
   source_image_url: string;
-  enable_safety_checker?: boolean;
 }
 
 export interface GrokImagineImage2EditImageParams extends TaskCommonParams {
@@ -225,7 +214,6 @@ export interface GrokImagineImage2EditImageParams extends TaskCommonParams {
   source_image_url?: never;
   source_task_id?: never;
   mask_indices?: never;
-  enable_safety_checker?: never;
 }
 
 export type GrokImagineEditImageParams =

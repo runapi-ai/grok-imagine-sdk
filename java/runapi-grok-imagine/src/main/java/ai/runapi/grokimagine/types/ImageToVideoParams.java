@@ -17,7 +17,6 @@ public final class ImageToVideoParams {
   private final Integer durationSeconds;
   private final String outputResolution;
   private final String aspectRatio;
-  private final Boolean enableSafetyChecker;
 
   private ImageToVideoParams(Builder builder) {
     this.model = builder.model;
@@ -31,7 +30,6 @@ public final class ImageToVideoParams {
     this.durationSeconds = builder.durationSeconds;
     this.outputResolution = builder.outputResolution;
     this.aspectRatio = builder.aspectRatio;
-    this.enableSafetyChecker = builder.enableSafetyChecker;
   }
 
   /** Creates a new ImageToVideoParams builder. */
@@ -58,7 +56,6 @@ public final class ImageToVideoParams {
     raw.put("duration_seconds", GrokimagineParamUtils.wireValue(durationSeconds));
     raw.put("output_resolution", GrokimagineParamUtils.wireValue(outputResolution));
     raw.put("aspect_ratio", GrokimagineParamUtils.wireValue(aspectRatio));
-    raw.put("enable_safety_checker", GrokimagineParamUtils.wireValue(enableSafetyChecker));
     return GrokimagineParamUtils.compact(raw);
   }
 
@@ -77,7 +74,6 @@ public final class ImageToVideoParams {
     private Integer durationSeconds;
     private String outputResolution;
     private String aspectRatio;
-    private Boolean enableSafetyChecker;
 
     private Builder() {}
 
@@ -151,12 +147,6 @@ public final class ImageToVideoParams {
     /** Sets the output aspect ratio. */
     public Builder aspectRatio(String value) {
       this.aspectRatio = value;
-      return this;
-    }
-
-    /** Sets the content safety checker toggle. */
-    public Builder enableSafetyChecker(boolean value) {
-      this.enableSafetyChecker = value;
       return this;
     }
 

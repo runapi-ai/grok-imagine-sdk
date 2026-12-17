@@ -48,7 +48,7 @@ RSpec.describe RunApi::GrokImagine::Resources::ImageToVideo do
   end
 
   it "accepts motion_style with source_task_id path" do
-    params = {model: "grok-imagine-image-to-video", source_task_id: "prior-t2i", motion_style: "spicy"}
+    params = {model: "grok-imagine-image-to-video", source_task_id: "prior-t2i", motion_style: "fun"}
     expect(http).to receive(:request).with(:post, endpoint, body: params).and_return("id" => "t-3")
     resource.create(**params)
   end

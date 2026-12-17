@@ -16,14 +16,14 @@ describe('Grok Imagine image-to-video', () => {
     await resource.create({
       model: 'grok-imagine-image-to-video',
       source_task_id: 'source-image-task',
-      motion_style: 'spicy',
+      motion_style: 'fun',
     });
 
     expect(mockHttp.request).toHaveBeenCalledWith('POST', '/api/v1/grok_imagine/image_to_video', {
       body: {
         model: 'grok-imagine-image-to-video',
         source_task_id: 'source-image-task',
-        motion_style: 'spicy',
+        motion_style: 'fun',
       },
     });
   });

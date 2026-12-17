@@ -10,7 +10,6 @@ public final class TextToImageParams {
   private final String prompt;
   private final String callbackUrl;
   private final String aspectRatio;
-  private final Boolean enableSafetyChecker;
   private final Boolean enablePro;
 
   private TextToImageParams(Builder builder) {
@@ -18,7 +17,6 @@ public final class TextToImageParams {
     this.prompt = builder.prompt;
     this.callbackUrl = builder.callbackUrl;
     this.aspectRatio = builder.aspectRatio;
-    this.enableSafetyChecker = builder.enableSafetyChecker;
     this.enablePro = builder.enablePro;
   }
 
@@ -39,7 +37,6 @@ public final class TextToImageParams {
     raw.put("prompt", GrokimagineParamUtils.wireValue(prompt));
     raw.put("callback_url", GrokimagineParamUtils.wireValue(callbackUrl));
     raw.put("aspect_ratio", GrokimagineParamUtils.wireValue(aspectRatio));
-    raw.put("enable_safety_checker", GrokimagineParamUtils.wireValue(enableSafetyChecker));
     raw.put("enable_pro", GrokimagineParamUtils.wireValue(enablePro));
     return GrokimagineParamUtils.compact(raw);
   }
@@ -52,7 +49,6 @@ public final class TextToImageParams {
     private String prompt;
     private String callbackUrl;
     private String aspectRatio;
-    private Boolean enableSafetyChecker;
     private Boolean enablePro;
 
     private Builder() {}
@@ -85,12 +81,6 @@ public final class TextToImageParams {
     /** Sets the output aspect ratio. */
     public Builder aspectRatio(String value) {
       this.aspectRatio = value;
-      return this;
-    }
-
-    /** Sets the content safety checker toggle. */
-    public Builder enableSafetyChecker(boolean value) {
-      this.enableSafetyChecker = value;
       return this;
     }
 

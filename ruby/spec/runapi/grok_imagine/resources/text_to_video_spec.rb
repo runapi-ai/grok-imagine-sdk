@@ -12,8 +12,7 @@ RSpec.describe RunApi::GrokImagine::Resources::TextToVideo do
       model: "grok-imagine-text-to-video",
       prompt: "A drifting camera",
       motion_style: "fun",
-      output_resolution: "720p",
-      enable_safety_checker: true
+      output_resolution: "720p"
     }
     expect(http).to receive(:request).with(:post, endpoint, body: params)
       .and_return("id" => "task-t2v-1")

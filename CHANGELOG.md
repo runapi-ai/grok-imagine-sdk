@@ -1,5 +1,20 @@
 # Changelog
 
+## [js/v0.4.0](https://github.com/runapi-ai/grok-imagine-sdk/releases/tag/js%2Fv0.4.0) - 2026-12-17
+
+### Removed
+- Remove `'spicy'` from the `GrokImagineMotionStyle` TypeScript union type (`'fun' | 'normal'`).
+  Migration: Use `'fun'`, `'normal'`, or omit `motion_style`.
+- Remove the retired enable_safety_checker option from request parameter types and comments.
+  Migration: Omit enable_safety_checker from requests; the API silently ignores it for existing callers.
+
+## [go/v0.4.0](https://github.com/runapi-ai/grok-imagine-sdk/releases/tag/go%2Fv0.4.0) - 2026-12-17
+
+### Removed
+- Remove the retired enable_safety_checker option from request parameter types and comments.
+  Migration: Omit enable_safety_checker from requests; the API silently ignores it for existing callers.
+
+
 ## [python/v0.6.0](https://github.com/runapi-ai/grok-imagine-sdk/releases/tag/python%2Fv0.6.0) - 2026-11-30
 
 ### Breaking

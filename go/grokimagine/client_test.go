@@ -30,13 +30,11 @@ func (s *stubHTTPClient) Request(_ context.Context, method, path string, opts *c
 func TestTextToVideoCreate(t *testing.T) {
 	stub := &stubHTTPClient{}
 	client := NewClientWithHTTP(stub)
-	enableSafetyChecker := true
 	_, err := client.TextToVideo.Create(context.Background(), TextToVideoParams{
-		Model:               ModelTextToVideo,
-		Prompt:              "A drone shot over a neon city",
-		MotionStyle:         "fun",
-		OutputResolution:    "720p",
-		EnableSafetyChecker: &enableSafetyChecker})
+		Model:            ModelTextToVideo,
+		Prompt:           "A drone shot over a neon city",
+		MotionStyle:      "fun",
+		OutputResolution: "720p"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -55,9 +53,6 @@ func TestTextToVideoCreate(t *testing.T) {
 	}
 	if _, ok := body["mode"]; ok {
 		t.Fatal("expected mode to stay off the public request body")
-	}
-	if body["enable_safety_checker"] != true {
-		t.Fatalf("unexpected enable_safety_checker: %v", body["enable_safety_checker"])
 	}
 }
 
@@ -83,9 +78,6 @@ func TestTextToVideoPreviewCreate(t *testing.T) {
 	}
 	if _, ok := body["motion_style"]; ok {
 		t.Fatal("expected preview request to omit motion_style")
-	}
-	if _, ok := body["enable_safety_checker"]; ok {
-		t.Fatal("expected preview request to omit enable_safety_checker")
 	}
 }
 
@@ -142,12 +134,12 @@ func TestImageToVideoMotionStyle(t *testing.T) {
 	_, err := client.ImageToVideo.Create(context.Background(), ImageToVideoParams{
 		Model:        ModelImageToVideo,
 		SourceTaskID: "prior_t2i_task",
-		MotionStyle:  "spicy"})
+		MotionStyle:  "fun"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	body := stub.body.(map[string]any)
-	if body["motion_style"] != "spicy" {
+	if body["motion_style"] != "fun" {
 		t.Fatalf("unexpected motion_style: %v", body["motion_style"])
 	}
 	if _, ok := body["mode"]; ok {

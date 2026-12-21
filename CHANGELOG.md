@@ -1,5 +1,12 @@
 # Changelog
 
+## [java/v0.3.0](https://github.com/runapi-ai/grok-imagine-sdk/releases/tag/java%2Fv0.3.0) - 2026-12-21
+
+### Removed
+- Remove the retired enable_safety_checker option from request parameter types and comments.
+  Migration: Omit enable_safety_checker from requests; the API silently ignores it for existing callers.
+
+
 ## [js/v0.4.0](https://github.com/runapi-ai/grok-imagine-sdk/releases/tag/js%2Fv0.4.0) - 2026-12-17
 
 ### Removed
